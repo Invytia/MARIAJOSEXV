@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>María José XV | Invytia</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--plata:#B8BABF;--claro:#F5F5F6;--humo:#E4E5E8;--negro:#0A0A0A;--gris:#55575D}
+body{font-family:Montserrat,sans-serif;background:var(--claro);color:var(--negro);margin:0;overflow:hidden}
+.serif{font-family:'Playfair Display',serif} .script{font-family:'Great Vibes',cursive} .muted{color:var(--gris)}
+.metal{background:linear-gradient(135deg,#8d9096,#eef0f2 35%,#a9acb2 60%,#f7f8f9 80%,#969aa0)}
+.dark{background:var(--negro);color:#fff} .dark .muted{color:var(--plata)}
+#envelope{width:320px;height:220px;background:#fff;position:relative;perspective:1000px;box-shadow:0 25px 50px -12px #0005;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;text-align:center}
+#flap{position:absolute;top:0;left:0;width:320px;height:90px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}
+.open #flap{transform:rotateX(180deg)}
+.star{position:absolute;width:30px;color:var(--plata);animation:brillo 2s infinite alternate ease-in-out}
+@keyframes brillo{from{transform:scale(.6);opacity:.2}to{transform:scale(1.1) rotate(90deg);opacity:.9}}
+.anim{opacity:0;transform:translateY(30px);transition:1s} .anim.visible{opacity:1;transform:none}
+.box{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid var(--plata);border-radius:16px;width:74px;height:96px}
+.card{background:var(--claro);border:1px solid var(--humo);border-radius:2.5rem;overflow:hidden;box-shadow:0 20px 40px -20px #0004}
+.btn{display:inline-block;background:var(--negro);color:#fff;border:1px solid var(--plata);border-radius:999px;padding:14px 28px;font-size:11px;font-weight:600;letter-spacing:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px}
+.cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.cal .hoy{border-radius:50%;color:var(--negro);font-weight:700;background:var(--plata);box-shadow:0 0 0 4px #b8babf55}
+li{display:flex;flex-direction:column;padding:14px 0 14px 24px;border-left:1px solid var(--plata);position:relative}
+li:before{content:'';position:absolute;left:-5px;top:24px;width:9px;height:9px;background:#fff;transform:rotate(45deg)}
+.galeria{display:flex;gap:24px;overflow-x:auto;padding:16px 24px;cursor:grab;scrollbar-width:none}
+.foto{flex:0 0 auto;height:380px;width:auto;border-radius:2rem;user-select:none}
+.campo{width:100%;padding:16px;margin-bottom:16px;border-radius:16px;background:var(--claro);border:1px solid var(--plata)}
+@media (prefers-reduced-motion:reduce){.star{animation:none}.anim{opacity:1;transform:none;transition:none}}
+
+.marco{margin:0 auto;padding:32px 20px;max-width:520px}
+.marco img{display:block;width:100%;height:auto;border-radius:1.5rem;border:1px solid var(--plata);box-shadow:0 25px 45px -20px #0007}
+section{position:relative;overflow:hidden}
+.anim{transform:translateY(40px) scale(.97);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.txt{opacity:0;filter:blur(8px);transform:translateY(20px);transition:1s}
+.txt.visible{opacity:1;filter:none;transform:none}
+.brillo{background:linear-gradient(100deg,currentColor 40%,#b4b7be 50%,currentColor 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:barrido 4s linear infinite;padding:0 .15em}
+.dark .brillo,.blanco .brillo{background-image:linear-gradient(100deg,#fff 40%,#8f939c 50%,#fff 60%)}
+@keyframes barrido{from{background-position:100% 0}to{background-position:-66% 0}}
+.zoom{animation:zoom 12s ease-out both}@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.destello{position:absolute;pointer-events:none;color:#fff;filter:drop-shadow(0 0 5px #9ea3ad);animation:destello 3s infinite both}
+@keyframes destello{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.txt{opacity:1;filter:none;transform:none}.zoom,.brillo,.destello{animation:none}.destello{display:none}}
+.entra{animation:entra 2s .3s both}@keyframes entra{from{opacity:0;transform:translateY(40px);filter:blur(10px)}}
+@media (prefers-reduced-motion:reduce){.entra{animation:none}}
+
+/* Títulos y nombres siempre completos */
+h1.script,h2.script,h3.script,#envelope h2{line-height:1.45;overflow:visible}
+.brillo{display:block;padding:.12em .3em}
+h3.script{font-size:clamp(1.4rem,7.2vw,3rem)!important;white-space:nowrap}
+h1.script{font-size:clamp(3.5rem,18vw,8rem)!important;white-space:nowrap}
+main h2{text-wrap:balance}
+/* Detalles premium */
+#sello{position:absolute;z-index:3;top:56px;left:136px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 17px 'Playfair Display',serif;box-shadow:0 6px 14px #0006,inset 0 0 0 3px #fff9,inset 0 0 0 5px #7775;transition:opacity .4s}
+.open #sello{opacity:0}
+.adorno{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 22px;color:#9a9da5;font-size:12px}
+.adorno:before,.adorno:after{content:'';width:70px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.adorno:after{transform:scaleX(-1)}
+.card{position:relative;box-shadow:0 30px 60px -25px #0006}
+.card:after,#marco-hero{content:'';position:absolute;inset:10px;border:1px solid #b8babfaa;border-radius:2rem;pointer-events:none}
+#marco-hero{inset:14px;border-radius:0;outline:1px solid #fff5;outline-offset:-7px}
+.marco img{padding:8px;background:linear-gradient(135deg,#b4b7be,#fff 40%,#a9acb2 70%,#eef0f2);border:0}
+.btn{position:relative;overflow:hidden;box-shadow:0 10px 22px -10px #000a}
+.btn:after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff6,transparent);animation:pasa 3.5s infinite}
+@keyframes pasa{60%,100%{left:130%}}
+.box{box-shadow:0 12px 24px -14px #0007,inset 0 0 0 3px #fff,inset 0 0 0 4px #d5d7db}
+.polvo{position:fixed;top:-10px;z-index:90;border-radius:50%;background:#c9ccd3;box-shadow:0 0 6px 1px #b8babf;pointer-events:none;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(30px,105vh)}}
+@media (prefers-reduced-motion:reduce){.polvo{display:none}.btn:after{animation:none}}
+</style></head><body>
+<audio id="song" src="assets/song.mp3" loop></audio>
+<button id="music" onclick="musica()" class="btn hidden" style="position:fixed;bottom:20px;right:20px;z-index:200">PAUSAR</button>
+
+<div id="overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center dark transition-opacity duration-1000">
+<svg class="star" style="top:15%;left:10%" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg><svg class="star" style="top:24%;right:14%;width:42px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg><svg class="star" style="bottom:16%;left:18%;width:22px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+<div id="envelope" style="color:#0A0A0A"><div id="flap" class="metal"></div><div id="sello" class="metal">MJ</div><div style="padding-top:96px"><p class="script text-2xl" style="color:#55575D">Mis XV Años</p><h2 class="script text-5xl">María José</h2></div></div>
+<button id="abrir" onclick="abrir()" class="mt-12 px-10 py-3 rounded-full metal font-semibold tracking-widest text-xs" style="color:#0A0A0A">ABRIR INVITACIÓN</button>
+</div>
+
+<main>
+<section class="relative h-[95vh] flex items-end justify-center pb-12 overflow-hidden" style="background:#222">
+<img src="assets/1.jpg" alt="María José" class="absolute inset-0 w-full h-full object-cover object-top">
+<div class="absolute inset-0" style="background:linear-gradient(to top,#000d,#0003 45%,transparent)"></div>
+<div id="marco-hero"></div>
+<div class="relative text-center text-white blanco"><p class="script text-4xl">Mis XV Años</p><h1 class="script text-7xl md:text-9xl mt-2">María José</h1></div>
+</section>
+
+<section class="py-16 text-center"><p class="serif text-4xl font-bold">20 de marzo</p><p class="serif text-2xl mb-8 muted">2027</p>
+<div class="flex justify-center gap-3"><div class="box"><span id="d" class="serif text-3xl font-bold">00</span><span class="text-[11px] muted">Días</span></div><div class="box"><span id="h" class="serif text-3xl font-bold">00</span><span class="text-[11px] muted">Horas</span></div><div class="box"><span id="m" class="serif text-3xl font-bold">00</span><span class="text-[11px] muted">Min</span></div><div class="box"><span id="s" class="serif text-3xl font-bold">00</span><span class="text-[11px] muted">Seg</span></div></div></section>
+
+<figure class="marco anim"><img src="assets/2.jpg" alt="María José" loading="lazy"></figure>
+
+<section class="py-16 px-6 text-center bg-white anim"><p class="text-sm muted">Con la bendición de mis padres</p>
+<p class="text-sm muted mt-10 mb-4"></p><h3 class="script text-3xl md:text-5xl">Issac González Ramírez</h3><p class="script text-2xl muted">&amp;</p><h3 class="script text-3xl md:text-5xl">Yessenia Hernández Moreno</h3>
+<p class="text-sm muted mt-10 mb-4">Y de mis padrinos</p><h3 class="script text-3xl md:text-5xl">Victor M Hernández Moreno</h3><p class="script text-2xl muted">&amp;</p><h3 class="script text-3xl md:text-5xl">Maricruz Morales Cruz</h3></section>
+
+<figure class="marco anim"><img src="assets/3.jpg" alt="María José" loading="lazy"></figure>
+
+<section class="py-16 px-6 anim"><div class="max-w-sm mx-auto card p-7 text-center" style="background:#fff">
+<h2 class="script text-5xl">Aparta la fecha</h2><p class="serif text-xl my-4">Marzo 2027</p><div class="cal mb-6"><span class="font-semibold opacity-60">D</span><span class="font-semibold opacity-60">L</span><span class="font-semibold opacity-60">M</span><span class="font-semibold opacity-60">M</span><span class="font-semibold opacity-60">J</span><span class="font-semibold opacity-60">V</span><span class="font-semibold opacity-60">S</span><span></span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="">13</span><span class="">14</span><span class="">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="hoy">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span></div>
+<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=XV+A%C3%B1os+de+Mar%C3%ADa+Jos%C3%A9&amp;dates=20270320T130000/20270320T230000&amp;ctz=America/Mexico_City&amp;location=Parroquia+de+San+Pedro,+Zacatl%C3%A1n,+Puebla&amp;details=Ceremonia+1:00+pm.+Recepci%C3%B3n+2:00+pm+en+Restaurante+Briza.">AGREGAR A MI CALENDARIO</a></div></section>
+
+<figure class="marco anim"><img src="assets/4.jpg" alt="María José" loading="lazy"></figure>
+
+<section class="py-16 px-4 bg-white"><div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+<div class="card anim" style="transition-delay:0s">
+<div class="p-7 text-center"><h2 class="serif text-3xl">Ceremonia religiosa</h2><p class="font-semibold tracking-widest text-lg my-2 muted">1:00 P.M.</p>
+<p class="font-semibold text-sm">Parroquia de San Pedro</p><p class="text-sm muted mb-5">Zacatlán, Puebla</p>
+<iframe title="Mapa: Parroquia de San Pedro" class="w-full h-52 rounded-2xl border-0 mb-5 grayscale" loading="lazy" src="https://maps.google.com/maps?q=19.9318125,-97.9613097&z=17&output=embed"></iframe>
+<a class="btn" href="https://maps.app.goo.gl/B9bWYdTi2KmQzVwC7" target="_blank" rel="noopener">ABRIR EN GOOGLE MAPS</a></div></div>
+<div class="card anim" style="transition-delay:.2s">
+<div class="p-7 text-center"><h2 class="serif text-3xl">Recepción</h2><p class="font-semibold tracking-widest text-lg my-2 muted">2:00 P.M.</p>
+<p class="font-semibold text-sm">Restaurante Briza</p><p class="text-sm muted mb-5">Santa Julia, Zacatlán, Puebla</p>
+<iframe title="Mapa: Restaurante Briza" class="w-full h-52 rounded-2xl border-0 mb-5 grayscale" loading="lazy" src="https://maps.google.com/maps?q=19.9247457,-97.9619195&z=17&output=embed"></iframe>
+<a class="btn" href="https://maps.app.goo.gl/H9LFEY1fQJdafBTc6" target="_blank" rel="noopener">ABRIR EN GOOGLE MAPS</a></div></div>
+</div></section>
+
+<figure class="marco anim"><img src="assets/5.jpg" alt="María José" loading="lazy"></figure>
+
+<section class="py-16 px-8 dark"><h2 class="script text-5xl text-center mb-8">Itinerario</h2><ul class="max-w-xs mx-auto"><li><b class="serif text-xl">1:00 pm</b><span>Ceremonia religiosa</span></li><li><b class="serif text-xl">2:00 pm</b><span>Recepción y cóctel de bienvenida</span></li><li><b class="serif text-xl">3:00 a 6:00 pm</b><span>Comida</span></li><li><b class="serif text-xl">7:30 pm</b><span>Brindis y pastel</span></li><li><b class="serif text-xl">8:00 pm</b><span>Show de Majo</span></li><li><b class="serif text-xl">9:00 pm</b><span>¡A bailar se ha dicho!</span></li></ul></section>
+
+<section class="py-16" style="background:var(--humo)"><h2 class="script text-5xl text-center">Mis momentos</h2><p class="text-xs text-center muted">Desliza para ver más</p><div class="galeria" id="galeria"><img src="assets/7.jpg" alt="María José" draggable="false" class="foto"><img src="assets/8.jpg" alt="María José" draggable="false" class="foto"><img src="assets/9.jpg" alt="María José" draggable="false" class="foto"><img src="assets/10.jpg" alt="María José" draggable="false" class="foto"></div></section>
+
+<figure class="marco anim"><img src="assets/6.jpg" alt="María José" loading="lazy"></figure>
+
+<section class="py-16 px-8 text-center bg-white anim"><h2 class="serif text-2xl mb-3">Código de vestimenta</h2><p class="tracking-[.3em] text-lg font-semibold">FORMAL</p></section>
+
+<section class="py-20 px-8 text-center metal anim"><p class="serif text-2xl max-w-md mx-auto leading-relaxed">“Hay momentos en la vida que son especiales por sí solos, pero compartirlos con ustedes los hace inolvidables.”</p></section>
+
+<section class="py-16 px-6 anim"><div class="max-w-md mx-auto card p-8 text-center" style="background:#fff"><h2 class="serif text-2xl mb-6">Confirma tu asistencia</h2>
+<input id="nombre" class="campo" placeholder="Nombre completo"><select id="asiste" class="campo"><option value="Confirmado">Sí, asistiré</option><option value="No asistirá">No podré asistir</option></select>
+<button class="btn w-full" onclick="confirmar()">CONFIRMAR POR WHATSAPP</button></div></section>
+
+<section class="py-16 px-6 text-center bg-white anim"><h2 class="serif text-3xl mb-8">Muro de deseos</h2><div class="max-w-xl mx-auto">
+<textarea id="mensaje" class="campo h-36" placeholder="Déjale un mensaje lindo a María José..."></textarea><input id="autor" class="campo" placeholder="Tu nombre">
+<button id="pub" class="btn" onclick="deseo()">PUBLICAR MENSAJE</button></div></section>
+<footer class="dark py-10 text-center text-[10px] tracking-[.4em] muted">INVYTIA</footer>
+</main>
+
+<script>
+// PEGA AQUÍ la URL del Apps Script de ESTA clienta
+const URL_SCRIPT='';
+const $=id=>document.getElementById(id), audio=$('song');
+function abrir(){
+  $('envelope').classList.add('open'); $('abrir').style.display='none';
+  audio.play().catch(()=>{$('music').textContent='REPRODUCIR'}); $('music').classList.remove('hidden');
+  setTimeout(()=>{$('overlay').style.opacity=0;document.body.style.overflow='auto';
+    setTimeout(()=>$('overlay').remove(),1000);
+    premium();},1500);
+}
+
+function premium(){
+  document.querySelectorAll('main section h2').forEach(h=>h.insertAdjacentHTML('afterend','<div class="adorno">✦</div>'));
+  for(let i=0;i<22;i++){const d=document.createElement('i'),z=2+Math.random()*3;d.className='polvo';
+    d.style.cssText=`left:${Math.random()*95}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*19}s`;
+    document.body.appendChild(d);}
+  document.querySelector('main img').classList.add('zoom');
+  document.querySelector('.blanco').classList.add('entra');
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('main h1,main h2,main h3,main p,main li').forEach((el,i)=>{
+    if(el.matches('h1,h2,h3')&&el.classList.contains('script'))el.classList.add('brillo');
+    const t=el.classList.contains('brillo')?el.parentElement:el;
+    if(t===el){el.classList.add('txt');el.style.transitionDelay=(i%4)*.15+'s';o.observe(el)}
+  });
+  document.querySelectorAll('.anim').forEach(el=>o.observe(el));
+  document.querySelectorAll('main section,.marco').forEach(sec=>{
+    for(let i=0;i<6;i++){
+      const d=document.createElement('span'),z=8+Math.random()*14;
+      d.className='destello';
+      d.style.cssText=`left:${Math.random()*92}%;top:${Math.random()*92}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s`;
+      d.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2 10 10 2-10 2-2 10-2-10-10-2 10-2z"/></svg>';
+      sec.style.position='relative';sec.appendChild(d);
+    }
+  });
+}
+function musica(){if(audio.paused){audio.play();$('music').textContent='PAUSAR'}else{audio.pause();$('music').textContent='REANUDAR'}}
+const meta=new Date('2027-03-20T13:00:00-06:00').getTime();
+function tick(){const t=Math.max(0,meta-Date.now())/1000;
+  $('d').textContent=Math.floor(t/86400);$('h').textContent=Math.floor(t%86400/3600);$('m').textContent=Math.floor(t%3600/60);$('s').textContent=Math.floor(t%60);}
+tick();setInterval(tick,1000);
+const g=$('galeria');let x=null,ini=0;
+g.onmousedown=e=>{e.preventDefault();x=e.pageX;ini=g.scrollLeft};
+g.onmouseup=g.onmouseleave=()=>x=null;
+g.onmousemove=e=>{if(x!==null)g.scrollLeft=ini-(e.pageX-x)*1.5};
+const guardar=d=>fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify(d)});
+function confirmar(){
+  const nombre=$('nombre').value.trim(), asistencia=$('asiste').value;
+  if(!nombre)return alert('Por favor escribe tu nombre');
+  if(URL_SCRIPT)guardar({tipo:'confirmacion',nombre,asistencia}).catch(()=>{});
+  const msg=`¡Hola! Respuesta para los XV de María José: ${nombre}. Estado: ${asistencia}`;
+  window.open(`https://wa.me/527971074162?text=${encodeURIComponent(msg)}`,'_blank');
+}
+async function deseo(){
+  const mensaje=$('mensaje').value.trim(), nombre=$('autor').value.trim();
+  if(!mensaje||!nombre)return alert('Llena ambos campos');
+  if(!URL_SCRIPT)return alert('El muro de deseos aún no está activado');
+  $('pub').textContent='PUBLICANDO...';
+  try{await guardar({tipo:'deseo',mensaje,nombre});alert('¡Mensaje enviado!');$('mensaje').value=$('autor').value=''}
+  catch(e){alert('No se pudo enviar, intenta de nuevo')}
+  $('pub').textContent='PUBLICAR MENSAJE';
+}
+</script></body></html>
